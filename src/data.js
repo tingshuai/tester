@@ -29,8 +29,8 @@ const roster = [
   ['renyingying','任盈盈','笑傲江湖 · 多版影视','柔中藏锋','深情有分寸，温柔有主见。',[88,93,91,77,79,70],['洞察关系','情绪沉稳','支持会落实在行动里'],['需求容易藏得太深','太会顾全局面'],'琴音未歇，心意已明；你不争高声，只把真心留给懂得的人。','从容坚定'],
 ]
 
-export const people = roster.map(([id,name,novel,epithet,share,values,strengths,edges,verdict,archetype]) => ({
-  id, name, novel, epithet, share, traits: Object.fromEntries(dimensions.map((key,index) => [key, values[index]])),
+export const people = roster.map(([id,name,novel,epithet,share,values,strengths,edges,verdict,archetype], atlasIndex) => ({
+  id, name, novel, epithet, share, atlasIndex, traits: Object.fromEntries(dimensions.map((key,index) => [key, values[index]])),
   strengths, edges, verdict, archetype,
   palette: `hsl(${(roster.findIndex(entry => entry[0] === id) * 47 + 8) % 360} 38% 42%)`,
   profile: `${share} 你的选择呈现出${archetype}的气质。你并非某个角色的复刻，而是与这份特质有相通之处。`,
